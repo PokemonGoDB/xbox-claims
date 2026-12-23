@@ -1,6 +1,6 @@
 # Xbox translation claims
 
-This is an initial catalog. Translation research is ongoing. An empty patch list does not establish that a game is untranslated.
+Claims are open. Check for unlisted projects and releases before starting a translation.
 
 Check [titles.json](titles.json) for listed games and [claims.json](claims.json) for active projects.
 Open an issue for missing games, corrections or third-party patch reports.
