@@ -49,8 +49,10 @@ python3 claim.py --dry-run claim "Angelic Concert"
 - Claim, refresh, pause and drop your own projects. Use plain text notes. Shared claims
   (`--anyway`), links in notes and more than ten current claims by default need review.
 - For automatic English releases, hold the English claim or update your own existing credit.
-  Use an approved GitHub repository, a published release URL ending in `/releases/tag/v1.0`
-  and matching `--version 1.0`. Use `--by` only for registered credits. Partial releases
+  Use a published GitHub release tag URL from an approved repository. The version must
+  match the end of the tag or the release title. For example, a title ending in
+  `English v0.9.1` accepts `--version 0.9.1` even if the tag still ends in `_0.9`.
+  Use `--by` only for registered credits. Partial releases
   also remove your claim, so claim again if work continues.
 - For other sources or exceptions, a maintainer reviews the open issue. Without the CLI,
   open a regular issue describing your project or correction.

@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PokemonGoDB/neogeo-pocket-claims
-          ref: baaeca6400733a8032926b76ec940f03848cbf4f
+          ref: 27c30f8275eb5d3128d599785d0327740284644b
           path: .processor
           persist-credentials: false
       - name: Apply the original request to the current board
