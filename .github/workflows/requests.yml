@@ -1,0 +1,33 @@
+name: Claim request
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  process:
+    if: startsWith(github.event.issue.title, '[claim.py] ') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      # Pin the shared processor. It imports this board's own claim.py.
+      - uses: actions/checkout@v4
+        with:
+          repository: PokemonGoDB/neogeo-pocket-claims
+          ref: baaeca6400733a8032926b76ec940f03848cbf4f
+          path: .processor
+          persist-credentials: false
+      - name: Apply the original request to the current board
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .processor/process_request.py .
+          python3 process_request.py

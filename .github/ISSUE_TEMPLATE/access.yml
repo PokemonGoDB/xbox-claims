@@ -1,0 +1,24 @@
+name: Request contributor access
+description: Apply to manage your own Xbox translation projects
+title: "Contributor application"
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Leave out private contact details and credentials.
+  - type: input
+    id: name
+    attributes:
+      label: Preferred translator credit
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: Which games, systems and languages are you interested in?
+      description: Include any previous work if you like. First projects are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public GitHub repositories you use for releases, if any
